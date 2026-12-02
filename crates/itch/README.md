@@ -1,6 +1,5 @@
 # exchange8::itch
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../../../LICENSE)
-[![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![Docs](https://img.shields.io/badge/docs/read-3aa757.svg)](https://exchange8.dev/docs/sdk/facade)
 [![Website](https://img.shields.io/badge/website-exchange8.dev-1a73e8.svg)](https://exchange8.dev/docs/sdk)
 
@@ -31,7 +30,7 @@ the established feed, byte for byte:
   counts overflow the narrow fields) serve text-mode receivers - both
   are encoded from the same value structs.
 - **Structs are the schema.** Field declaration order equals wire order,
-  so a struct is simultaneously the Rust model and the layout definition
+  so a struct is simultaneously the in-memory model and the layout definition
   - no second mapping to drift.
 - **Safe vocabulary access.** Message letters, book-id letters, exact
   lengths, and width thresholds are named constants; `message_len`
@@ -138,7 +137,7 @@ No traits, no dyn dispatch - value structs plus module tables.
   semantics exactly. A generalized "format language" engine was
   rejected as over-abstraction for five fixed layouts.
 - **Module-scoped constant tables over enums.** Type letters and
-  lengths are wire facts, not closed Rust enums; tables let consumers
+  lengths are wire facts, not closed enums; tables let consumers
   pattern-match bytes directly (`msg_type::ADD_ORDER == b[0]`) and
   support unknown-letter policy (`message_len` → `None`) without
   fallback arms.

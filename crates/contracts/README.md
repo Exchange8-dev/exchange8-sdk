@@ -1,6 +1,5 @@
 # exchange8::contracts - Shared Domain Vocabulary for the exchange8 Vertical
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../../../LICENSE)
-[![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![Docs](https://img.shields.io/badge/docs/read-3aa757.svg)](https://exchange8.dev/docs/sdk/facade)
 [![Website](https://img.shields.io/badge/website-exchange8.dev-1a73e8.svg)](https://exchange8.dev/docs/sdk)
 
@@ -126,8 +125,8 @@ associated functions. The conceptual model:
   `InstrumentStatusMsg`, `MarketStatusMsg`, `OrderStateMsg`) and outbound
   lifecycle events (`OrderBooked`, `OrderKilled`, `OrderModified`,
   `OrderRepriced`, `OrderFilled`, `OrderAccepted`, `OrderExecuted`,
-  `TransactionRejected`), one Rust struct per tagged message.
-- **Char-coded wire enums** (`enums.rs`): a 1:1 mapping between Rust variants
+  `TransactionRejected`), one typed struct per tagged message.
+- **Char-coded wire enums** (`enums.rs`): a 1:1 mapping between typed variants
   (or FIX codes) and the protocol's single-character constants - order type,
   side, visibility, capacity, price protection, instrument/market status, kill
   reason, ME reject reason, liquidity, lot type, system event codes.
@@ -208,7 +207,7 @@ associated functions. The conceptual model:
 
 - **Not-yet-encapsulated wire messages.** The behavior catalog's inbound
   all-orders state request (`W`) and outbound exec-post route message (`T`,
-  `MERouteOrderPostedMsg`) have no Rust DTO in `events.rs` yet; the ME-stream
+  `MERouteOrderPostedMsg`) have no typed DTO in `events.rs` yet; the ME-stream
   consumers currently handle them outside this crate. Whether the missing
   envelope types land here or the protocol surface shrinks must be decided once
   the direct-stream consumer set stabilizes.

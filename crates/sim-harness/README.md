@@ -1,6 +1,5 @@
 # exchange8::sim-harness
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](../../../LICENSE)
-[![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange.svg)](https://www.rust-lang.org/)
 [![Docs](https://img.shields.io/badge/docs/read-3aa757.svg)](https://exchange8.dev/docs/sdk/facade)
 [![Website](https://img.shields.io/badge/website-exchange8.dev-1a73e8.svg)](https://exchange8.dev/docs/sdk)
 
@@ -8,7 +7,7 @@
 
 `exchange8::sim-harness` (package `exchange8-sim-harness`) is the exchange8
 market simulator and scenario-DSL library. It parses a one-verb-per-line
-script language - a Rust port of the platform spec's simulator command
+script language - a port of the platform spec's simulator command
 language with 1:1 verb parity - into typed simulation `Action`s
 (deposit/enter, cancel, replace, sweep, two-sided quoting, manual prints,
 quote sets, flush). The DSL is the canonical way exchange8 tests and tools
@@ -124,7 +123,7 @@ DSL testable and serde-stable.
 
 - **Text DSL over programmatic builders.** A script is reviewable in a PR and
   reusable across unit tests, flow tests and future tools without writing
-  Rust. Trade-off: a script is less expressive than code - no loops or
+  code. Trade-off: a script is less expressive than code - no loops or
   conditionals - but every capability the matching/instrument domain needs
   (deposits, cancels, sweeps, quoting) is expressible as finite verb
   sequences, and determinism is trivially guaranteed.
@@ -147,7 +146,7 @@ DSL testable and serde-stable.
   doc comments; a future richer `Print`-tape action is a listed open
   question.
 - **serde on `Action`.** Scripts can be checked in as data files, diffed,
-  and replayed by non-Rust tooling. Trade-off: the enum must keep its serde
+  and replayed by non-specialist tooling. Trade-off: the enum must keep its serde
   shape stable across action additions; new variants are additions, never
   renames.
 
@@ -192,7 +191,7 @@ DSL testable and serde-stable.
 - **Instrument fixtures in-script.** Symbols are free strings; a
   declarative instrument table (symbol → `InstrumentRef`) embedded in the
   DSL header would remove per-driver fixture duplication (the flow test
-  builds its `InstrumentRef` in Rust today).
+  builds its `InstrumentRef` in-process today).
 - **Bench + replay runner.** The master design's performance envelopes are
   validated by harness benchmarks in CI; wiring `parse_script` to a
   benchmark runner (criterion-style) over recorded scripts is a target
